@@ -1,0 +1,140 @@
+[user]
+    name = Guy Levy
+    email = guy.lvy11@gmail.com
+
+[core]
+    editor = code --wait
+    whitespace = trailing-space,space-before-tab
+
+[init]
+    defaultBranch = master
+
+[push]
+    default = current
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+    pruneTags = true
+
+[pull]
+    rebase = true
+
+[rebase]
+    autoStash = true
+    updateRefs = true
+
+[rerere]
+    enabled = true
+    autoUpdate = true
+
+[merge]
+    conflictStyle = zdiff3
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+
+[color]
+    ui = auto
+
+[branch]
+    sort = -committerdate
+
+[tag]
+    sort = version:refname
+
+[help]
+    autocorrect = prompt
+
+[commit]
+    verbose = true
+
+[column]
+    ui = auto
+
+
+# ============================================================
+# ALIASES
+# ============================================================
+
+[alias]
+
+    # ----- Everyday commands -----
+
+    st = status
+    co = checkout
+    sw = switch
+    b = branch
+    ci = commit
+
+    # Commit all tracked modified/deleted files
+    ca = commit -a
+
+    # Amend last commit without changing its message
+    amend = commit --amend --no-edit
+
+    # Remove file from staging, keep changes
+    unstage = restore --staged
+
+    # Show last commit
+    last = log -1 HEAD --stat
+
+    # Show last commit changes
+    lastdiff = show HEAD
+
+
+    # ----- Logs & history -----
+
+    l = log -10 --oneline --decorate --graph --all
+
+    graph = log --graph --decorate --all --date=relative --pretty=format:'%C(yellow)%h%Creset %C(cyan)%ad%Creset %C(auto)%d%Creset %s %C(dim white)- %an%Creset'
+
+    recent = log --oneline --decorate -20
+
+    today = log --since=midnight --oneline --decorate
+
+    mine = log --author='Guy' --oneline --decorate
+
+
+    # ----- Branches -----
+
+    branches = branch --sort=-committerdate
+
+    remotes = branch --remotes --sort=-committerdate
+
+    gone = !git branch -vv | grep ': gone]' || true
+
+
+    # ----- Diffs -----
+
+    unstaged = diff
+
+    staged = diff --staged
+
+    changes = diff --stat
+
+
+    # ----- Undo helpers -----
+
+    # Undo last commit, but keep changes staged
+    undo = reset --soft HEAD~1
+
+    # Undo last commit, keep changes unstaged
+    uncommit = reset HEAD~1
+
+
+    # ----- Stash -----
+
+    sl = stash list
+
+    ss = stash push
+
+    sp = stash pop
+
+
+    # ----- Remote -----
+
+    sync = !git fetch --all --prune
+
+    aliases = config --get-regexp '^alias\\.'
